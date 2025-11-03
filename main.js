@@ -55,14 +55,14 @@ class Plugin extends Component {
         )
         console.log(msg.username)
         if (this.props.showUsernames) {
-          return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%;">
+          return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%; font-size: ${this.props.fontSize};">
           <div style="color: ${msg.color};" dangerouslySetInnerHTML=${{ __html: msg.username}} />
           <div style="white-space:pre;">: </div>
           <div dangerouslySetInnerHTML=${{ __html: message}}/>
           </div>`
         }
 
-        return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%;">
+        return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%; font-size: ${this.props.fontSize};">
         <div dangerouslySetInnerHTML=${{ __html: message}}/>
         </div>`
       }
@@ -86,6 +86,7 @@ render(
       bottom=${parseInt(params.get('bottom')) || 95}
       ignore=${params.get('ignore') || ""}
       showUsernames=${params.get('showUsernames')}
+      fontSize=${params.get('fontSize') || "25px"}
     />
   `,
   document.querySelector("#root")
