@@ -13,14 +13,14 @@ You can also clone this repository and host it locally using `npx serve` or simi
 
 To configure the behaviour of the overlay, the following URL parameters are supported:
 
-| Parameter   | Required? | Default value | Units   | Description                                                                    |
-| ----------- | --------- | ------------- | ------- | ------------------------------------------------------------------------------ |
-| channel     | yes       |               |         | the channel whose chat you want to display (usually your own)                  |
-| minDuration | no        | 5             | seconds | the minimum amount of time it should take a bullet message to cross the screen |
-| maxDuration | no        | 10            | seconds | the maximum amount of time it should take a bullet message to cross the screen |
-| top         | no        | 0             | CSS %   | the highest position on screen any bullet message should appear                |
-| bottom      | no        | 95            | CSS %   | the lowest position on screen any bullet message should appear                 |
-| ignore      | no        |               |         | the list of users's messages to ignore, comma (,) separated                    |
+| Parameter     | Required? | Default value | Units      | Description                                                                    |
+| ------------- | --------- | ------------- | ---------- | ------------------------------------------------------------------------------ |
+| channel       | yes       |               |            | the channel whose chat you want to display (usually your own)                  |
+| minDuration   | no        | 5             | seconds    | the minimum amount of time it should take a bullet message to cross the screen |
+| maxDuration   | no        | 10            | seconds    | the maximum amount of time it should take a bullet message to cross the screen |
+| top           | no        | 0             | CSS %      | the highest position on screen any bullet message should appear                |
+| bottom        | no        | 95            | CSS %      | the lowest position on screen any bullet message should appear                 |
+| ignore        | no        |               |            | the list of users's messages to ignore, comma (,) separated                    |
 
 ### Examples
 

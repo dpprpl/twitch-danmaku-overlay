@@ -28,6 +28,7 @@ class Plugin extends Component {
         position: Math.random() * (this.props.bottom - this.props.top) + this.props.top,
         duration: Math.random() * (this.props.maxDuration -this.props.minDuration) + this.props.minDuration,
         message,
+        username: tags.username,
         emotes: tags.emotes,
       })
       this.setState({ messages })
@@ -52,10 +53,18 @@ class Plugin extends Component {
           (acc, { substring, replacement }) => acc.split(substring).join(replacement),
           message
         )
-        return html`<div
-                      class="bullet"
-                      style="color: ${msg.color};animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%;"
-                      dangerouslySetInnerHTML=${{ __html: fullMessage}} />`
+        console.log(msg.username)
+        if (this.props.showUsernames) {
+          return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%;">
+          <div style="color: ${msg.color};" dangerouslySetInnerHTML=${{ __html: msg.username}} />
+          <div style="white-space:pre;">: </div>
+          <div dangerouslySetInnerHTML=${{ __html: message}}/>
+          </div>`
+        }
+
+        return html`<div class="bullet" style="display: flex; animation: bullet ${msg.duration}s linear;position: absolute;top: ${msg.position}%;">
+        <div dangerouslySetInnerHTML=${{ __html: message}}/>
+        </div>`
       }
     )
 
@@ -75,7 +84,9 @@ render(
       maxDuration=${parseInt(params.get('maxDuration')) || 10}
       top=${parseInt(params.get('top')) || 0}
       bottom=${parseInt(params.get('bottom')) || 95}
-      ignore=${params.get('ignore') || ""} />
+      ignore=${params.get('ignore') || ""}
+      showUsernames=${params.get('showUsernames')}
+    />
   `,
   document.querySelector("#root")
 );
