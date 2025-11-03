@@ -22,6 +22,7 @@ To configure the behaviour of the overlay, the following URL parameters are supp
 | bottom        | no        | 95            | CSS %      | the lowest position on screen any bullet message should appear                 |
 | ignore        | no        |               |            | the list of users's messages to ignore, comma (,) separated                    |
 | showUsernames | no        | false         | true/false | the option to show usernames or not                                            |
+| fontSize      | no        | 25px          | CSS units  | the size of text                                                               | 
 
 ### Examples
 
